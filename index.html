@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yatakotoba｜循八咫之光，安放每一句言葉</title>
   <meta name="description" content="Yatakotoba 取意於「八咫烏」的引路方向與「言葉」的文字紀錄。旗下工具皆採純前端設計，無廣告、零追蹤，陪你梳理文字、整理資訊。" />
-  <meta name="generator" content="Yatakotoba Portal v0.1.3" />
+  <meta name="generator" content="Yatakotoba Portal v0.1.5" />
 
   <!-- 專屬 SVG Favicon：八咫三光印（極簡幾何條） -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20x='2'%20y='2'%20width='60'%20height='60'%20rx='16'%20fill='%230c1220'/%3E%3Ccircle%20cx='46'%20cy='18'%20r='4.5'%20fill='%23e5b84b'/%3E%3Cpath%20d='M16%2032%20L32%2016'%20stroke='%2394a3b8'%20stroke-width='5.5'%20stroke-linecap='round'/%3E%3Cpath%20d='M18%2044%20L38%2024'%20stroke='%23e08a1e'%20stroke-width='5.5'%20stroke-linecap='round'/%3E%3Cpath%20d='M30%2046%20L46%2030'%20stroke='%238cc63f'%20stroke-width='5.5'%20stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -59,68 +59,78 @@
         radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.12), transparent 45%),
         radial-gradient(circle at 80% 10%, rgba(229, 184, 75, 0.10), transparent 40%);
     }
+
+    /* 行動版導覽列橫向滑動隱藏捲軸 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
-<body class="bg-obsidian-950 text-slate-200 font-sans antialiased selection:bg-yataGold-400/30 selection:text-yataGold-300 yata-glow min-h-screen flex flex-col">
+<body class="bg-obsidian-950 text-slate-200 font-sans antialiased selection:bg-yataGold-400/30 selection:text-yataGold-300 yata-glow min-h-screen flex flex-col overflow-x-hidden">
 
-  <!-- 頂部導覽列 -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian-950/85 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <!-- 品牌識別：與 Favicon 完全同步的「八咫三光印」SVG Logo -->
-      <a href="#top" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-obsidian-900 border border-slate-700/80 flex items-center justify-center group-hover:border-yataGold-400/60 transition-colors">
-          <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Yatakotoba Logo">
+  <!-- 頂部導覽列（手機版優化間距與不擠壓） -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian-950/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex items-center justify-between gap-3">
+      <!-- 品牌識別 -->
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-obsidian-900 border border-slate-700/80 flex items-center justify-center group-hover:border-yataGold-400/60 transition-colors">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Yatakotoba Logo">
             <circle cx="46" cy="18" r="4.5" fill="#e5b84b"/>
             <path d="M16 32 L32 16" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round"/>
             <path d="M18 44 L38 24" stroke="#e08a1e" stroke-width="5.5" stroke-linecap="round"/>
             <path d="M30 46 L46 30" stroke="#8cc63f" stroke-width="5.5" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
           <div class="flex flex-col">
-            <span class="font-semibold tracking-wider text-slate-100 text-base">Yatakotoba</span>
-            <span class="text-[11px] text-slate-400 tracking-widest">八咫 · 言葉</span>
+            <span class="font-semibold tracking-wider text-slate-100 text-sm sm:text-base leading-tight">Yatakotoba</span>
+            <span class="hidden xs:inline sm:inline text-[10px] sm:text-[11px] text-slate-400 tracking-widest leading-tight">八咫 · 言葉</span>
           </div>
-          <span data-site-version class="px-2 py-0.5 rounded bg-obsidian-850 border border-slate-700/70 text-[11px] font-mono text-yataGold-300">
-            v0.1.3
+          <span data-site-version class="px-1.5 sm:px-2 py-0.5 rounded bg-obsidian-850 border border-slate-700/70 text-[10px] sm:text-[11px] font-mono text-yataGold-300">
+            v0.1.5
           </span>
         </div>
       </a>
 
-      <!-- 右側導覽連結 -->
-      <nav class="flex items-center gap-6 text-sm text-slate-300">
-        <a href="#tools" class="hover:text-yataGold-300 transition-colors">工具集合</a>
-        <a href="#story" class="hover:text-yataGold-300 transition-colors">品牌故事</a>
-        <a href="#principles" class="hover:text-yataGold-300 transition-colors">運作原則</a>
+      <!-- 右側導覽連結（手機版保持單行不折行） -->
+      <nav aria-label="主要導覽" class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-300 overflow-x-auto no-scrollbar whitespace-nowrap">
+        <a href="#tools" class="hover:text-yataGold-300 transition-colors py-1">工具集合</a>
+        <a href="#story" class="hover:text-yataGold-300 transition-colors py-1">品牌故事</a>
+        <a href="#principles" class="hover:text-yataGold-300 transition-colors py-1">運作原則</a>
       </nav>
     </div>
   </header>
 
   <main id="top" class="flex-1">
     <!-- Hero 視覺主軸 -->
-    <section class="max-w-5xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24">
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-12 sm:pt-20 sm:pb-16 md:pt-24 md:pb-20">
       <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-850 border border-slate-700/80 text-xs font-mono tracking-wider text-yataGold-300 mb-6">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#8cc63f]"></span>
-          YATAKOTOBA · 言葉工具與引路小站
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-850 border border-slate-700/80 text-[11px] sm:text-xs font-mono tracking-wider text-yataGold-300 mb-5 sm:mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#8cc63f] shrink-0"></span>
+          <span>YATAKOTOBA · 言葉工具與引路小站</span>
         </div>
 
-        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-slate-50 leading-tight tracking-tight mb-6">
+        <h1 class="font-serif text-[28px] leading-[1.3] sm:text-4xl md:text-5xl font-bold text-slate-50 sm:leading-tight tracking-tight mb-4 sm:mb-6">
           循八咫之光，<br class="sm:hidden" />安放每一句言葉
         </h1>
 
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-10 max-w-2xl">
+        <p class="text-[15px] sm:text-lg text-slate-300 leading-relaxed mb-8 sm:mb-10 max-w-2xl">
           專注於文字流轉與日常整理的工具集合。純前端運作、不留痕跡，讓每一次轉換與紀錄都回到純粹。
         </p>
 
-        <div class="flex flex-wrap items-center justify-end sm:justify-start gap-4">
-          <a href="#tools" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-yataGold-400 hover:bg-yataGold-300 text-obsidian-950 font-semibold text-sm transition-all shadow-lg shadow-yataGold-500/10">
+        <!-- 手機版全寬易按、桌面版橫排 -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+          <a href="#tools" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-xl bg-yataGold-400 hover:bg-yataGold-300 text-obsidian-950 font-semibold text-sm transition-all shadow-lg shadow-yataGold-500/10">
             <span>探索工具集</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           </a>
-          <a href="#story" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-slate-700/80 text-slate-200 font-medium text-sm transition-colors">
+          <a href="#story" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-slate-700/80 text-slate-200 font-medium text-sm transition-colors">
             <span>閱讀品牌故事</span>
           </a>
         </div>
@@ -128,28 +138,28 @@
     </section>
 
     <!-- 精選專案卡片牆 (Tools Grid) -->
-    <section id="tools" class="max-w-5xl mx-auto px-6 py-14 border-t border-slate-800/70">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+    <section id="tools" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-14 border-t border-slate-800/70">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-8 sm:mb-10">
         <div>
-          <p class="text-xs font-mono uppercase tracking-widest text-yataIndigo-400 mb-2">Tools &amp; Applets</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-100">言葉工具系列</h2>
+          <p class="text-xs font-mono uppercase tracking-widest text-yataIndigo-400 mb-1.5 sm:mb-2">Tools &amp; Applets</p>
+          <h2 class="font-serif text-xl sm:text-3xl font-semibold text-slate-100">言葉工具系列</h2>
         </div>
-        <p class="text-sm text-slate-400">所有工具皆直接在您的瀏覽器端運算，無需註冊登入。</p>
+        <p class="text-xs sm:text-sm text-slate-400">所有工具皆直接在您的瀏覽器端運算，無需註冊登入。</p>
       </div>
 
-      <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"></div>
     </section>
 
     <!-- 品牌故事與識別理念 (Brand Story & Emblem) -->
-    <section id="story" class="max-w-5xl mx-auto px-6 py-16 border-t border-slate-800/70">
-      <div class="rounded-2xl bg-obsidian-900/90 border border-slate-800 p-8 sm:p-12 relative overflow-hidden">
+    <section id="story" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-slate-800/70">
+      <div class="rounded-2xl bg-obsidian-900/90 border border-slate-800 p-6 sm:p-10 md:p-12 relative overflow-hidden">
         <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-yataGold-400/5 blur-3xl"></div>
 
         <div class="max-w-3xl">
-          <p class="text-xs font-mono uppercase tracking-widest text-yataGold-300 mb-3">Origin &amp; Philosophy</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-100 mb-6">關於 Yatakotoba</h2>
+          <p class="text-xs font-mono uppercase tracking-widest text-yataGold-300 mb-2 sm:mb-3">Origin &amp; Philosophy</p>
+          <h2 class="font-serif text-xl sm:text-3xl font-semibold text-slate-100 mb-5 sm:mb-6">關於 Yatakotoba</h2>
 
-          <div class="space-y-5 text-slate-300 leading-relaxed text-base">
+          <div class="space-y-4 sm:space-y-5 text-slate-300 leading-relaxed text-[15px] sm:text-base">
             <p>
               在古老傳說裡，<strong class="text-slate-100 font-semibold">八咫烏</strong>替行旅者辨明方向；而在日常書寫與知識整理中，<strong class="text-slate-100 font-semibold">言葉（Kotoba）</strong>承載著人們留下的字句與脈絡。<strong class="text-yataGold-300 font-semibold">Yatakotoba</strong> 將這兩股意象合而為一，打造一系列輕巧、安靜、專注於「指引」與「文字處理」的數位工具。
             </p>
@@ -158,15 +168,15 @@
             </p>
           </div>
 
-          <div class="mt-8 pt-6 border-t border-slate-800/80 text-sm text-slate-400">
+          <div class="mt-6 pt-5 sm:mt-8 sm:pt-6 border-t border-slate-800/80 text-xs sm:text-sm text-slate-400 leading-relaxed">
             Yatakotoba 取意於「八咫烏」的引路方向與「言葉」的文字紀錄。旗下工具皆採純前端設計，無廣告、零追蹤，陪你梳理文字、整理資訊，把散落的思緒安穩落成可用的紀錄。
           </div>
         </div>
 
         <!-- 識別標誌理念：八咫三光印 -->
-        <div class="mt-10 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          <div class="w-16 h-16 shrink-0 rounded-2xl bg-obsidian-950 border border-slate-800 flex items-center justify-center shadow-inner">
-            <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="八咫三光印標誌">
+        <div class="mt-8 pt-6 sm:mt-10 sm:pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl bg-obsidian-950 border border-slate-800 flex items-center justify-center shadow-inner">
+            <svg class="w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="八咫三光印標誌">
               <circle cx="46" cy="18" r="4.5" fill="#e5b84b"/>
               <path d="M16 32 L32 16" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round"/>
               <path d="M18 44 L38 24" stroke="#e08a1e" stroke-width="5.5" stroke-linecap="round"/>
@@ -174,12 +184,12 @@
             </svg>
           </div>
           <div class="space-y-1.5">
-            <div class="flex items-center gap-2.5">
-              <span class="text-xs font-mono uppercase tracking-widest text-yataIndigo-400">Brand Mark</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-yataIndigo-400">Brand Mark</span>
               <span class="text-slate-700">·</span>
-              <h3 class="font-serif text-base font-semibold text-slate-100">識別標誌：八咫三光印</h3>
+              <h3 class="font-serif text-sm sm:text-base font-semibold text-slate-100">識別標誌：八咫三光印</h3>
             </div>
-            <p class="text-sm text-slate-400 leading-relaxed max-w-2xl">
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-2xl">
               以三道斜向升起的極簡幾何線條，低調致敬神話中「三足烏」的步履與羽翼節奏，並將繁複意象收斂為純粹的現代數位刻度；右上角的<span class="text-yataGold-300 font-medium">曜石金點</span>象徵指引方向的八咫之光，引領每一段文字流轉歸位。
             </p>
           </div>
@@ -188,39 +198,39 @@
     </section>
 
     <!-- 核心價值三要點 (Key Pillars) -->
-    <section id="principles" class="max-w-5xl mx-auto px-6 py-16 border-t border-slate-800/70">
-      <div class="mb-10">
-        <p class="text-xs font-mono uppercase tracking-widest text-yataIndigo-400 mb-2">Core Principles</p>
-        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-100">核心設計三要點</h2>
+    <section id="principles" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-slate-800/70">
+      <div class="mb-8 sm:mb-10">
+        <p class="text-xs font-mono uppercase tracking-widest text-yataIndigo-400 mb-1.5 sm:mb-2">Core Principles</p>
+        <h2 class="font-serif text-xl sm:text-3xl font-semibold text-slate-100">核心設計三要點</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="rounded-2xl bg-obsidian-900/70 border border-slate-800/90 p-6">
-          <div class="w-10 h-10 rounded-xl bg-[#e08a1e]/15 border border-[#e08a1e]/40 flex items-center justify-center text-[#f2a93b] font-serif font-bold mb-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div class="rounded-2xl bg-obsidian-900/70 border border-slate-800/90 p-5 sm:p-6">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#e08a1e]/15 border border-[#e08a1e]/40 flex items-center justify-center text-[#f2a93b] font-serif font-bold mb-3 sm:mb-4">
             引
           </div>
-          <h3 class="text-lg font-semibold text-slate-100 mb-2">引路（Yata）</h3>
-          <p class="text-sm text-slate-400 leading-relaxed">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-100 mb-1.5 sm:mb-2">引路（Yata）</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
             把繁瑣的文字與資訊整理步驟簡化成直覺操作，減少尋找與摸索的時間。
           </p>
         </div>
 
-        <div class="rounded-2xl bg-obsidian-900/70 border border-slate-800/90 p-6">
-          <div class="w-10 h-10 rounded-xl bg-[#8cc63f]/15 border border-[#8cc63f]/40 flex items-center justify-center text-[#a3db59] font-serif font-bold mb-4">
+        <div class="rounded-2xl bg-obsidian-900/70 border border-slate-800/90 p-5 sm:p-6">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#8cc63f]/15 border border-[#8cc63f]/40 flex items-center justify-center text-[#a3db59] font-serif font-bold mb-3 sm:mb-4">
             言
           </div>
-          <h3 class="text-lg font-semibold text-slate-100 mb-2">言葉（Kotoba）</h3>
-          <p class="text-sm text-slate-400 leading-relaxed">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-100 mb-1.5 sm:mb-2">言葉（Kotoba）</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
             尊重詞彙差異、語境細節與紀錄脈絡，讓每一段文字都能精準呈現。
           </p>
         </div>
 
-        <div class="rounded-2xl bg-obsidian-900/70 border border-slate-800/90 p-6">
-          <div class="w-10 h-10 rounded-xl bg-slate-700/30 border border-slate-600/50 flex items-center justify-center text-slate-200 font-serif font-bold mb-4">
+        <div class="rounded-2xl bg-obsidian-900/70 border border-slate-800/90 p-5 sm:p-6">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-700/30 border border-slate-600/50 flex items-center justify-center text-slate-200 font-serif font-bold mb-3 sm:mb-4">
             淨
           </div>
-          <h3 class="text-lg font-semibold text-slate-100 mb-2">純淨（Pure Client-Side）</h3>
-          <p class="text-sm text-slate-400 leading-relaxed">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-100 mb-1.5 sm:mb-2">純淨（Pure Client-Side）</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
             所有處理皆在本地端完成，不收集行為軌跡，也不儲存輸入文字。
           </p>
         </div>
@@ -229,15 +239,15 @@
   </main>
 
   <!-- 頁尾 -->
-  <footer class="border-t border-slate-800/80 bg-obsidian-950 py-10 mt-12">
-    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div class="flex items-center gap-2">
+  <footer class="border-t border-slate-800/80 bg-obsidian-950 py-8 sm:py-10 mt-8 sm:mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center gap-2">
         <span class="text-slate-300 font-medium">Yatakotoba</span>
-        <span data-site-version class="font-mono text-slate-400">v0.1.3</span>
+        <span data-site-version class="font-mono text-slate-400">v0.1.5</span>
         <span>·</span>
         <span>循八咫之光，安放每一句言葉</span>
       </div>
-      <div class="flex items-center gap-5">
+      <div class="flex flex-wrap items-center gap-4 sm:gap-5">
         <a href="https://github.com/yatakotoba" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-yataGold-300 transition-colors">
           GitHub Organization
         </a>
@@ -248,7 +258,7 @@
 
   <!-- 網站版本常數、專案資料設定與渲染腳本 -->
   <script>
-    const SITE_VERSION = "v0.1.3";
+    const SITE_VERSION = "v0.1.5";
 
     const PROJECTS = [
       {
@@ -258,7 +268,6 @@
         category: "文字與語境轉換",
         description: "將簡體中文文章流暢轉換為繁體中文，並自動進行台灣常用詞彙與語境在地化校準，適合閱讀整理與文稿編修。",
         url: "https://yatakotoba.github.io/muninnisaba/",
-        repoUrl: "https://github.com/yatakotoba/muninnisaba",
         tags: ["台灣在地化繁簡轉換", "純前端運算", "零追蹤"]
       },
       {
@@ -268,7 +277,6 @@
         category: "日常文字與效率",
         description: "延續八咫烏引路與言葉整理精神的下一款輕量純前端工具，正在靜靜打磨中。",
         url: null,
-        repoUrl: null,
         tags: ["規劃中", "Pure Client-Side"]
       }
     ];
@@ -302,15 +310,9 @@
 
         const actionHtml = isLive
           ? `
-            <div class="mt-6 pt-5 border-t border-slate-800/80 flex items-center justify-end gap-3">
-              ${project.repoUrl ? `
-                <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer"
-                   class="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-obsidian-800 transition-colors">
-                  原始碼
-                </a>
-              ` : ""}
+            <div class="mt-5 pt-4 sm:mt-6 sm:pt-5 border-t border-slate-800/80 flex items-center justify-end">
               <a href="${project.url}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-yataGold-400/15 hover:bg-yataGold-400 text-yataGold-300 hover:text-obsidian-950 border border-yataGold-400/40 text-xs font-semibold transition-all">
+                 class="inline-flex items-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-lg bg-yataGold-400/15 hover:bg-yataGold-400 text-yataGold-300 hover:text-obsidian-950 border border-yataGold-400/40 text-xs font-semibold transition-all">
                 <span>開啟工具</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -319,30 +321,30 @@
             </div>
           `
           : `
-            <div class="mt-6 pt-5 border-t border-slate-800/50 flex items-center justify-end">
+            <div class="mt-5 pt-4 sm:mt-6 sm:pt-5 border-t border-slate-800/50 flex items-center justify-end">
               <span class="text-xs font-mono text-slate-500">準備中 · Coming Soon</span>
             </div>
           `;
 
         return `
-          <article class="rounded-2xl border ${cardBorderClass} p-6 sm:p-7 flex flex-col justify-between transition-all">
+          <article class="rounded-2xl border ${cardBorderClass} p-5 sm:p-7 flex flex-col justify-between transition-all">
             <div>
-              <div class="flex items-center justify-between gap-3 mb-3">
+              <div class="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
                 <span class="text-xs font-mono text-yataIndigo-400">${project.category}</span>
-                <span class="px-2.5 py-0.5 rounded-full border text-xs font-mono ${badgeClass}">
+                <span class="px-2.5 py-0.5 rounded-full border text-[11px] sm:text-xs font-mono ${badgeClass} shrink-0">
                   ${project.version}
                 </span>
               </div>
 
-              <h3 class="text-xl font-bold text-slate-100 mb-3 tracking-wide">
+              <h3 class="text-lg sm:text-xl font-bold text-slate-100 mb-2.5 sm:mb-3 tracking-wide">
                 ${project.name}
               </h3>
 
-              <p class="text-sm text-slate-300 leading-relaxed mb-5">
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4 sm:mb-5">
                 ${project.description}
               </p>
 
-              <div class="flex flex-wrap gap-2">
+              <div class="flex flex-wrap gap-1.5 sm:gap-2">
                 ${tagsHtml}
               </div>
             </div>

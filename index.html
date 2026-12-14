@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yatakotoba｜循八咫之光，安放每一句言葉</title>
   <meta name="description" content="Yatakotoba 取意於「八咫烏」的引路方向與「言葉」的文字紀錄。旗下工具皆採純前端設計，無廣告、零追蹤，陪你梳理文字、整理資訊。" />
-  <meta name="generator" content="Yatakotoba Portal v0.1.5" />
+  <meta name="generator" content="Yatakotoba Portal v0.1.6" />
 
   <!-- 專屬 SVG Favicon：八咫三光印（極簡幾何條） -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20x='2'%20y='2'%20width='60'%20height='60'%20rx='16'%20fill='%230c1220'/%3E%3Ccircle%20cx='46'%20cy='18'%20r='4.5'%20fill='%23e5b84b'/%3E%3Cpath%20d='M16%2032%20L32%2016'%20stroke='%2394a3b8'%20stroke-width='5.5'%20stroke-linecap='round'/%3E%3Cpath%20d='M18%2044%20L38%2024'%20stroke='%23e08a1e'%20stroke-width='5.5'%20stroke-linecap='round'/%3E%3Cpath%20d='M30%2046%20L46%2030'%20stroke='%238cc63f'%20stroke-width='5.5'%20stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -72,7 +72,7 @@
 </head>
 <body class="bg-obsidian-950 text-slate-200 font-sans antialiased selection:bg-yataGold-400/30 selection:text-yataGold-300 yata-glow min-h-screen flex flex-col overflow-x-hidden">
 
-  <!-- 頂部導覽列（手機版優化間距與不擠壓） -->
+  <!-- 頂部導覽列（已移除頂端版本號標籤，保持導覽列清爽） -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian-950/90 backdrop-blur-md">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex items-center justify-between gap-3">
       <!-- 品牌識別 -->
@@ -85,19 +85,14 @@
             <path d="M30 46 L46 30" stroke="#8cc63f" stroke-width="5.5" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="flex items-center gap-1.5 sm:gap-2.5">
-          <div class="flex flex-col">
-            <span class="font-semibold tracking-wider text-slate-100 text-sm sm:text-base leading-tight">Yatakotoba</span>
-            <span class="hidden xs:inline sm:inline text-[10px] sm:text-[11px] text-slate-400 tracking-widest leading-tight">八咫 · 言葉</span>
-          </div>
-          <span data-site-version class="px-1.5 sm:px-2 py-0.5 rounded bg-obsidian-850 border border-slate-700/70 text-[10px] sm:text-[11px] font-mono text-yataGold-300">
-            v0.1.5
-          </span>
+        <div class="flex flex-col">
+          <span class="font-semibold tracking-wider text-slate-100 text-sm sm:text-base leading-tight">Yatakotoba</span>
+          <span class="text-[10px] sm:text-[11px] text-slate-400 tracking-widest leading-tight">八咫 · 言葉</span>
         </div>
       </a>
 
       <!-- 右側導覽連結（手機版保持單行不折行） -->
-      <nav aria-label="主要導覽" class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-300 overflow-x-auto no-scrollbar whitespace-nowrap">
+      <nav aria-label="主要導覽" class="flex items-center gap-3.5 sm:gap-6 text-xs sm:text-sm text-slate-300 overflow-x-auto no-scrollbar whitespace-nowrap">
         <a href="#tools" class="hover:text-yataGold-300 transition-colors py-1">工具集合</a>
         <a href="#story" class="hover:text-yataGold-300 transition-colors py-1">品牌故事</a>
         <a href="#principles" class="hover:text-yataGold-300 transition-colors py-1">運作原則</a>
@@ -238,12 +233,12 @@
     </section>
   </main>
 
-  <!-- 頁尾 -->
+  <!-- 頁尾（保留版本標示） -->
   <footer class="border-t border-slate-800/80 bg-obsidian-950 py-8 sm:py-10 mt-8 sm:mt-12">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs text-slate-500">
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-slate-300 font-medium">Yatakotoba</span>
-        <span data-site-version class="font-mono text-slate-400">v0.1.5</span>
+        <span data-site-version class="font-mono text-slate-400">v0.1.6</span>
         <span>·</span>
         <span>循八咫之光，安放每一句言葉</span>
       </div>
@@ -258,7 +253,7 @@
 
   <!-- 網站版本常數、專案資料設定與渲染腳本 -->
   <script>
-    const SITE_VERSION = "v0.1.5";
+    const SITE_VERSION = "v0.1.6";
 
     const PROJECTS = [
       {

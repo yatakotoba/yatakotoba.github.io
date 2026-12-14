@@ -1,0 +1,1 @@
+# yatakotoba.github.io
